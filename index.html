@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tiny Task Board</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Local-first project planner</p>
+          <h1>Tiny Task Board</h1>
+        </div>
+        <button id="clearDoneButton" class="ghost-button" type="button">Clear done</button>
+      </header>
+
+      <form id="taskForm" class="task-form">
+        <label>
+          Task title
+          <input id="taskTitle" name="title" type="text" maxlength="80" required placeholder="Write release notes">
+        </label>
+        <label>
+          Note
+          <input id="taskNote" name="note" type="text" maxlength="140" placeholder="Optional context">
+        </label>
+        <button type="submit">Add task</button>
+      </form>
+
+      <section class="board" aria-label="Task board">
+        <article class="column">
+          <h2>Todo</h2>
+          <ul id="todoList" class="task-list" data-status="todo"></ul>
+        </article>
+        <article class="column">
+          <h2>Doing</h2>
+          <ul id="doingList" class="task-list" data-status="doing"></ul>
+        </article>
+        <article class="column">
+          <h2>Done</h2>
+          <ul id="doneList" class="task-list" data-status="done"></ul>
+        </article>
+      </section>
+    </main>
+
+    <template id="taskTemplate">
+      <li class="task-card">
+        <div>
+          <strong class="task-title"></strong>
+          <p class="task-note"></p>
+        </div>
+        <div class="task-actions">
+          <button class="move-left" type="button" aria-label="Move task left">Back</button>
+          <button class="move-right" type="button" aria-label="Move task right">Next</button>
+          <button class="delete-task" type="button" aria-label="Delete task">Delete</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
